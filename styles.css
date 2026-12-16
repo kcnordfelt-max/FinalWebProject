@@ -67,4 +67,48 @@ li {
     height: auto;
     border: none;
     border-radius: 10px;
+}.header {
+    position: relative;
+    overflow: hidden;
+    background: #243d30;
+    padding: 100px 20px;
+    isolation: isolate;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #365744;
+    clip-path: polygon(
+        0% 85%, 14% 46%, 21% 62%,
+        34% 24%, 44% 54%, 50% 41%,
+        59% 67%, 71% 30%, 81% 56%,
+        89% 43%, 100% 70%, 100% 100%,
+        0% 100%
+    );
+    z-index: -1;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #1b3025;
+    clip-path: polygon(
+        0% 95%, 13% 74%, 23% 85%,
+        37% 59%, 50% 81%, 63% 65%,
+        76% 85%, 89% 67%, 100% 89%,
+        100% 100%, 0% 100%
+    );
+    z-index: -1;
+}
+
+.header h1 {
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 8px #17291f;
+}
+
+.header a:hover {
+    color: #c4dfbc;
 }
