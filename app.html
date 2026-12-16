@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Trail | Hiking Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f1e8;
+            color: #28332d;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #243d30;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000012;
+        }
+
+        h2 {
+            color: #243d30;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #243d30;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #42634e;
+        }
+
+        #results {
+            display: none;
+            background-color: #e8efe7;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .checklist label {
+            font-weight: normal;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #243d30;
+            margin-right: 10px;
+        }
+
+        #progress {
+            font-weight: bold;
+            color: #243d30;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+        }
+
+        footer {
+            background-color: #243d30;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Beyond the Trail</h1>
+        <p>Your Personal Hiking Planner</p>
+        <a href="scratch.html">Back to Hiking Website</a>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Plan Your Next Adventure</h2>
+            <p>Enter your hiking details to estimate your time,
+                difficulty, and supplies.</p>
+
+            <form id="hikeForm">
+
+                <label for="distance">Total Hiking Distance (miles)</label>
+                <input type="number" id="distance"
+                    placeholder="Example: 8"
+                    min="0.1" max="100" step="0.1" required>
+
+                <label for="elevation">Elevation Gain (feet)</label>
+                <input type="number" id="elevation"
+                    placeholder="Example: 2500"
+                    min="0" max="30000" required>
+
+                <label for="experience">Experience Level</label>
+                <select id="experience">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate" selected>Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+<label for="sunset">Expected Sunset Time</label>
+<input type="time" id="sunset" value="19:00"
+    style="width:100%; padding:12px; margin-top:5px;
+    border:1px solid #ccc; border-radius:6px;
+    font-size:16px;" required>
+                <button type="submit">Calculate My Hike</button>
+
+            </form>
+
+            <div id="results">
+                <h2>Your Hiking Plan</h2>
+                <p><strong>Estimated Time:</strong>
+                    <span id="time"></span></p>
+                <p><strong>Difficulty:</strong>
+                    <span id="difficulty"></span></p>
+                <p><strong>Estimated Water:</strong>
+                    <span id="water"></span></p>
+                <p><strong>Estimated Snack Calories:</strong>
+                    <span id="food"></span></p>
+                    <p><strong>Recommended Latest Start Time:</strong>
+    <span id="departure"></span></p>
+<p class="note">Includes a one-hour buffer before sunset.</p>
+                <p id="advice"></p>
+
+                <p class="note">
+                    These are rough planning estimates, not safety
+                    guarantees. Adjust for weather, terrain, altitude,
+                    fitness, breaks, and available water sources.
+                </p>
+            </div>
+        </div>
+
+        <div class="card checklist">
+            <h2>Hiking Packing Checklist</h2>
+            <p>Check off your equipment before hitting the trail.</p>
+
+            <label><input type="checkbox"> Water</label>
+            <label><input type="checkbox"> Food and snacks</label>
+            <label><input type="checkbox"> First aid kit</label>
+            <label><input type="checkbox"> Headlamp</label>
+            <label><input type="checkbox"> Map or GPS</label>
+            <label><input type="checkbox"> Extra clothing</label>
+            <label><input type="checkbox"> Sunscreen</label>
+            <label><input type="checkbox"> Proper hiking shoes</label>
+            <label><input type="checkbox"> Emergency shelter</label>
+            <label><input type="checkbox"> Fully charged phone</label>
+
+            <p id="progress">0 of 10 items packed</p>
+
+            <button type="button" onclick="resetChecklist()">
+                Reset Checklist
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Beyond the Trail | Created by Kye Nordfelt</p>
+        <a href="scratch.html">Hiking Website</a> |
+        <a href="index.html">My Resume</a>
+    </footer>
+
+    <script>
+        document.getElementById("hikeForm")
+            .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let distance = Number(
+                document.getElementById("distance").value
+            );
+
+            let elevation = Number(
+                document.getElementById("elevation").value
+            );
+
+            let experience =
+                document.getElementById("experience").value;
+
+            let hours = distance / 2 + elevation / 2000;
+
+            if (experience === "beginner") {
+                hours = hours * 1.25;
+            } else if (experience === "advanced") {
+                hours = hours * 0.85;
+            }
+
+            let difficulty;
+            let advice;
+
+            if (hours > 5 || elevation > 3000) {
+                difficulty = "Hard";
+                advice = "Start early, check weather conditions, and tell someone your hiking plans.";
+            } else if (hours > 2.5 || elevation > 1000) {
+                difficulty = "Moderate";
+                advice = "Bring extra supplies and take breaks when needed.";
+            } else {
+                difficulty = "Easy";
+                advice = "Enjoy the trail and remember to stay hydrated.";
+            }
+let sunset = document.getElementById("sunset").value;
+let parts = sunset.split(":");
+
+let sunsetMinutes = Number(parts[0]) * 60 + Number(parts[1]);
+
+let startMinutes = Math.floor(sunsetMinutes - (hours + 1) * 60);
+
+let departure;
+
+if (startMinutes < 0) {
+    departure = "Not enough time. Consider a shorter or multi-day hike.";
+} else {
+    let startHour = Math.floor(startMinutes / 60);
+    let startMinute = startMinutes % 60;
+    let period = startHour >= 12 ? "PM" : "AM";
+
+    departure = (startHour % 12 || 12) + ":" +
+        String(startMinute).padStart(2, "0") + " " + period;
+}
+
+document.getElementById("departure").textContent = departure;
+            let water = hours * 0.5;
+            let food = Math.round(hours * 200);
+
+            document.getElementById("time").textContent =
+                hours.toFixed(1) + " hours";
+
+            document.getElementById("difficulty").textContent =
+                difficulty;
+
+            document.getElementById("water").textContent =
+                water.toFixed(1) + " liters";
+
+            document.getElementById("food").textContent =
+                food + " calories";
+
+            document.getElementById("advice").textContent =
+                advice;
+
+            document.getElementById("results").style.display =
+                "block";
+        });
+
+        const checkboxes = document.querySelectorAll(
+            '.checklist input[type="checkbox"]'
+        );
+
+        function updateProgress() {
+            let packed = 0;
+
+            checkboxes.forEach(function(box) {
+                if (box.checked) {
+                    packed++;
+                }
+            });
+
+            document.getElementById("progress").textContent =
+                packed + " of " + checkboxes.length + " items packed";
+
+            if (packed === checkboxes.length) {
+                document.getElementById("progress").textContent +=
+                    " — Checklist complete!";
+            }
+        }
+
+        checkboxes.forEach(function(box) {
+            box.addEventListener("change", updateProgress);
+        });
+
+        function resetChecklist() {
+            checkboxes.forEach(function(box) {
+                box.checked = false;
+            });
+
+            updateProgress();
+        }
+    </script>
+
+</body>
+</html>
